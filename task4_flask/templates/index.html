@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>My Tasks</h3>
+  <a href="{{ url_for('add_task') }}" class="btn btn-primary">+ Add Task</a>
+</div>
+
+{% if tasks|length == 0 %}
+  <p class="text-muted">No tasks yet. Click "Add Task" to create one.</p>
+{% else %}
+  <table class="table table-striped bg-white shadow-sm">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for task in tasks %}
+      <tr>
+        <td class="{{ 'text-decoration-line-through text-muted' if task.done }}">{{ task.title }}</td>
+        <td>
+          <span class="badge bg-{{ 'danger' if task.priority == 'High' else 'warning' if task.priority == 'Medium' else 'secondary' }}">
+            {{ task.priority }}
+          </span>
+        </td>
+        <td>
+          {% if task.done %}
+            <span class="badge bg-success">Done</span>
+          {% else %}
+            <span class="badge bg-light text-dark border">Pending</span>
+          {% endif %}
+        </td>
+        <td class="text-end">
+          <a href="{{ url_for('complete_task', task_id=task.id) }}" class="btn btn-sm btn-outline-success">
+            {{ 'Undo' if task.done else 'Mark Done' }}
+          </a>
+          <a href="{{ url_for('delete_task', task_id=task.id) }}" class="btn btn-sm btn-outline-danger"
+             onclick="return confirm('Delete this task?');">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+order_id,product,region,quantity,price,order_date
+1,Laptop,North,3,55000,2024-01-05
+2,Mouse,South,10,500,2024-01-06
+3,Keyboard,North,,800,2024-01-07
+4,Laptop,East,2,55000,2024-01-08
+5,Monitor,West,4,9500,2024-01-09
+6,Mouse,North,7,500,2024-01-10
+7,Keyboard,South,5,800,2024-01-11
+8,Laptop,South,-1,55000,2024-01-12
+9,Monitor,East,3,9500,2024-01-13
+10,Mouse,West,12,500,2024-01-14
+11,Keyboard,East,6,,2024-01-15
+12,Laptop,North,1,55000,2024-01-16
+13,Monitor,South,5,9500,2024-01-17
+14,Mouse,East,8,500,2024-01-18
+15,Keyboard,West,4,800,2024-01-19
